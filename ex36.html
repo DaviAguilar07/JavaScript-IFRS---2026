@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex36</title>
+</head>
+<body>
+    <p>O filme Gigantes de Aço é muito bom</p>
+    <p>Assisti mais de 10 vezes</p>
+    <div>É, sou fâ</div>
+</body>
+<script>
+    const analise = document.getElementsByTagName('p');
+    for(i = 0; i < analise.length; i++){
+        analise[i].textContent = 'Texto atualizado para o parágrafo '+ (i + 1);
+    }
+
+</script>
+</html>
