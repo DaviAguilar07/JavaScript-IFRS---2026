@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex38</title>
+</head>
+<body>
+    <div class="receita">Receita:</div>
+    <li>
+        <ul class="preparo">Alho</ul>
+        <ul class="preparo">Arroz</ul>
+        <ul class="preparo">Sal</ul>
+        <ul class="preparo">Água</ul>
+    </li>
+</body>
+<script>
+    const analise = document.querySelectorAll(".preparo");
+    analise.forEach( comida => console.log(comida.textContent))
+
+</script>
+</html>
