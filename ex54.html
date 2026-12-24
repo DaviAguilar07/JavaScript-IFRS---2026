@@ -1,0 +1,46 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Eventos de Mouse</title>
+  <style>
+    #box {
+      width: 200px;
+      height: 200px;
+      background-color: teal;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <button id="clickButton">Clique em mim</button>
+  <div id="box">Passe o mouse aqui</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const button = document.getElementById('clickButton');
+      const box = document.getElementById('box');
+
+      // Evento de clique
+      button.addEventListener('click', function () {
+        alert('Botão clicado!');
+      });
+
+      // Evento de mouseover
+      box.addEventListener('mouseover', function () {
+        box.style.backgroundColor = 'purple';
+        box.textContent = 'Mouse está aqui!';
+      });
+
+      // Evento de mouseout
+      box.addEventListener('mouseout', function () {
+        box.style.backgroundColor = 'teal';
+        box.textContent = 'Passe o mouse aqui';
+      });
+    });
+  </script>
+</body>
+</html>
