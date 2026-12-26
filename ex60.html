@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo DOMContentLoaded</title>
+</head>
+<body>
+  <h1>Exemplo de DOMContentLoaded</h1>
+  <div id="message"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const message = document.getElementById('message');
+      message.textContent = 'O DOM está totalmente carregado e analisado!';
+    });
+  </script>
+</body>
+</html>
