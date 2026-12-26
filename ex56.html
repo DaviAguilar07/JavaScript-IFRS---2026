@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Eventos de Formulário</title>
+</head>
+<body>
+  <form id="meuFormulario">
+    <label for="username">Nome de Usuário:</label>
+    <input type="text" id="username" name="username" required>
+    <br>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <br>
+    <button type="submit">Enviar</button>
+  </form>
+  <div id="mensagem"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const formulario = document.getElementById('meuFormulario');
+      const mensagem = document.getElementById('mensagem');
+
+      formulario.addEventListener('submit', function (event) {
+        event.preventDefault(); // Impede a submissão do formulário para demonstração
+
+        // Validação simples
+        const username = formulario.querySelector('#username').value;
+        const email = formulario.querySelector('#email').value;
+
+        if (username.length < 4) {
+          mensagem.textContent = 'O nome de usuário deve ter pelo menos 4 caracteres.';
+          mensagem.style.color = 'red';
+          return;
+        }
+
+        if (!email.includes('@')) {
+          mensagem.textContent = 'Por favor, insira um email válido.';
+          mensagem.style.color = 'red';
+          return;
+        }
+
+        // Caso passe nas validações
+        mensagem.textContent = 'Formulário válido, documento enviado!';
+        mensagem.style.color = 'green';
+
+        // Aqui você poderia realmente submeter o formulário
+        // formulario.submit();
+      });
+    });
+  </script>
+</body>
+</html>
