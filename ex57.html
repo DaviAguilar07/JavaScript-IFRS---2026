@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Eventos de UI</title>
+</head>
+<body>
+  <div id="resizeInfo">Tamanho da janela: </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Evento load
+      window.addEventListener('load', function () {
+        console.log('Página completamente carregada!');
+      });
+
+      // Evento resize
+      window.addEventListener('resize', function () {
+        const resizeInfo = document.getElementById('resizeInfo');
+        resizeInfo.textContent = 'Tamanho da janela: ' + window.innerWidth + ' x ' + window.innerHeight;
+      });
+
+      // Evento beforeunload
+      window.addEventListener('beforeunload', function (event) {
+        // Pode adicionar uma mensagem de confirmação, mas nem todos os navegadores suportam
+        event.returnValue = 'Tem certeza que deseja sair?';
+      });
+    });
+  </script>
+</body>
+</html>
