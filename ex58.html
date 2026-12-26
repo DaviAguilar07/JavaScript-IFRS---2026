@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="resize">Tamanho da página: </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            //Load
+            window.addEventListener('load', function(){
+                console.log('Página totalmente carregada!')
+            });
+
+            //Resize
+            window.addEventListener('resize', function(){
+                const resizeinfo = document.getElementById('resize')
+                resizeinfo.textContent = 'Tamanho da página: ' +window.innerWidth+ ' x ' +window.innerHeight //Largura X Altura
+            });
+
+            //Beforeunload (Antes de deslogar/descarregar)
+            window.addEventListener('beforeunload', function(event){
+                event.returnValue = 'Você quer sair da página?'; //Vai retornar um alerta perguntando se tem certeza que quer sair do site
+            });
+
+        })
+
+    </script>
+</body>
+</html>
