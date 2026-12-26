@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Eventos de Mídia</title>
+</head>
+<body>
+  <video id="videoPlayer" width="320" height="240" controls>
+    <source src="./video/Video_paint.mp4" type="video/mp4">Seu navegador não suporta vídeos
+</video>
+  <button id="playButton">Play</button>
+  <button id="pauseButton">Pause</button>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const video = document.getElementById('videoPlayer');
+      const playButton = document.getElementById('playButton');
+      const pauseButton = document.getElementById('pauseButton');
+
+      playButton.addEventListener('click', function () {
+        video.play();
+      });
+
+      pauseButton.addEventListener('click', function () {
+        video.pause();
+      });
+
+      video.addEventListener('play', function () {
+        console.log('O vídeo começou a ser reproduzido.');
+      });
+
+      video.addEventListener('pause', function () {
+        console.log('O vídeo foi pausado.');
+      });
+
+      video.addEventListener('ended', function () {
+        console.log('O vídeo foi concluído.');
+      });
+    });
+  </script>
+</body>
+</html>
