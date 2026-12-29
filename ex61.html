@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de validação embutida do HTML5</title>
+  <style>
+    input:valid {
+      border: 2px solid green;
+    }
+
+    input:invalid {
+      border: 2px solid red;
+    }
+  </style>
+</head>
+<body>
+  <form id="myForm" action="">
+    <label for="userName">Nome:</label>
+    <input type="text" id="userName" name="userName" minlength="4" maxlength="15" pattern="[A-Za-z]+" required>
+  
+    <label for="userEmail">E-mail</label>
+    <input type="email" id="userEmail" name="userEmail" placeholder="Digite seu email" required>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>
