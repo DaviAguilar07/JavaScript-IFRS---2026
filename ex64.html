@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Mensagem Customizada</title>
+</head>
+<body>
+  <form id="myForm" action="">
+    <label for="userEmail">E-mail:</label>
+    <input type="email" id="userEmail" name="userEmail" required>
+    <button type="submit">Enviar</button>
+  </form>
+  <script>
+    const emailField = document.getElementById('userEmail');
+
+    emailField.addEventListener('input', function () {
+      // Verifique se o campo contém um endereço de email válido
+      if (this.validity.typeMismatch) {
+        this.setCustomValidity('Por favor, insira um endereço de email válido (ex: usuario@email.com).');
+      } else {
+        this.setCustomValidity(''); // Limpa a mensagem personalizada se não houver erros
+      }
+    });
+  </script>
+</body>
+</html>
